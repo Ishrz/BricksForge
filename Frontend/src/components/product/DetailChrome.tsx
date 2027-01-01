@@ -46,7 +46,7 @@ export function DetailChrome({
             <span className={s.detail.divider} aria-hidden="true" />
 
             <nav className={s.detail.breadcrumb} aria-label="Breadcrumb">
-              <Link to="/" className="transition-colors hover:text-foreground">
+              <Link to="/products" className="transition-colors hover:text-foreground">
                 Products
               </Link>
               <ChevronRight className="size-3.5" aria-hidden="true" />

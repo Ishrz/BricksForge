@@ -6,7 +6,7 @@ export function ProductDetailsPage() {
   const { productId } = useParams<{ productId: string }>();
 
   if (!productId) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/products" replace />;
   }
 
   return (

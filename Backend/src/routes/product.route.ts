@@ -108,7 +108,7 @@ productsRouter.get("/products", async (_req, res) => {
     });
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "Failed to load products";
+      error instanceof Error ? error.stack : "Failed to load products";
     res.status(500).json({ error: message });
   }
 });
@@ -243,7 +243,7 @@ productsRouter.get("/products/:productId", async (req, res) => {
     });
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "Failed to load products";
+      error instanceof Error ? error.stack : "Failed to load products";
     res.status(500).json({ error: message });
   }
 });

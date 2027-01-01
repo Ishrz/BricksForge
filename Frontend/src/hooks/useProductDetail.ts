@@ -9,7 +9,7 @@ export function useProductDetail(productId: string) {
   const [savingFlag, setSavingFlag] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const goBack = useCallback(() => navigate("/"), [navigate]);
+  const goBack = useCallback(() => navigate("/products"), [navigate]);
 
   useEffect(() => {
     setLoading(true);

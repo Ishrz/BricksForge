@@ -1,5 +1,6 @@
-import { Link } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { Radar } from "lucide-react";
+import { cn } from "cn";
 import { s } from "../../styles/style";
 
 export function AppHeader() {
@@ -17,14 +18,25 @@ export function AppHeader() {
         </span>
       </Link>
 
-      {/* <div className={s.appHeader.nav}>
-        <span className={s.appHeader.statusPill}>
-          <span className={s.appHeader.statusDot}>
-            <span className={s.appHeader.statusDotAfter} aria-hidden="true" />
-          </span>
-          Live from Databricks
-        </span>
-      </div> */}
+      <nav className={s.appHeader.nav} aria-label="Primary">
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            cn(s.appHeader.navLink, isActive && s.appHeader.navLinkActive)
+          }
+        >
+          Overview
+        </NavLink>
+        <NavLink
+          to="/products"
+          className={({ isActive }) =>
+            cn(s.appHeader.navLink, isActive && s.appHeader.navLinkActive)
+          }
+        >
+          Products
+        </NavLink>
+      </nav>
     </>
   );
 }

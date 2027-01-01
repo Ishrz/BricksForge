@@ -43,7 +43,10 @@ export const s = {
       "font-heading text-[0.9375rem] font-semibold leading-tight tracking-[-0.01em] text-foreground",
     brandSubtitle:
       "hidden text-2xs font-medium uppercase tracking-[0.14em] text-muted-foreground sm:block",
-    nav: "flex items-center gap-1.5 sm:gap-2",
+    nav: "ml-auto flex items-center gap-1 sm:gap-1.5",
+    navLink:
+      "inline-flex h-9 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40",
+    navLinkActive: "bg-surface text-foreground shadow-xs ring-1 ring-border/70",
     statusPill:
       "hidden items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-2xs font-semibold uppercase tracking-[0.1em] text-muted-foreground md:inline-flex",
     statusDot:
@@ -273,6 +276,127 @@ export const s = {
       "flex items-start gap-3 rounded-lg bg-warning-surface/60 px-4 py-4 ring-1 ring-inset ring-warning/20",
     actionText:
       "text-base leading-[1.7] text-pretty text-foreground",
+  },
+
+  /* ---- Home page ------------------------------------------------------ */
+  home: {
+    root: "flex flex-col gap-12 sm:gap-16 lg:gap-20",
+
+    /* Hero */
+    hero: "surface-wash ring-gradient relative overflow-hidden rounded-2xl border border-border/70 bg-card/50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-16",
+    heroGrid:
+      "grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14",
+    heroCopy: "flex max-w-2xl flex-col gap-5",
+    heroEyebrow:
+      "inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-2xs font-semibold uppercase tracking-[0.14em] text-primary",
+    heroTitle:
+      "font-display text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.05]",
+    heroAccent: "text-primary",
+    heroSubtitle:
+      "max-w-xl text-base leading-relaxed text-pretty text-muted-foreground",
+    heroActions: "flex flex-wrap items-center gap-3 pt-1",
+    primaryCta:
+      "h-10 gap-2 px-4 text-sm font-semibold shadow-sm transition-transform hover:-translate-y-0.5",
+    secondaryCta:
+      "h-10 gap-2 px-4 text-sm font-semibold bg-background/80",
+    heroPoints:
+      "flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-medium text-muted-foreground",
+    heroPoint: "inline-flex items-center gap-1.5",
+    heroPointIcon: "size-3.5 text-primary",
+
+    /* Live preview panel */
+    preview:
+      "relative overflow-hidden rounded-2xl border border-border/80 bg-card p-4 shadow-lg sm:p-5",
+    previewGlow:
+      "pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-primary/10 blur-3xl",
+    previewHead:
+      "relative flex items-center justify-between gap-3 border-b border-border/60 pb-4",
+    previewTitleWrap: "flex flex-col gap-1",
+    previewTitle:
+      "text-sm font-semibold tracking-[-0.01em] text-foreground",
+    previewSubtitle: "text-2xs font-medium text-muted-foreground",
+    previewLive:
+      "inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-2xs font-semibold uppercase tracking-[0.1em] text-muted-foreground",
+    previewLiveDot:
+      "relative flex size-1.5 items-center justify-center rounded-full bg-success",
+    previewLiveDotAfter:
+      "absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60",
+    previewList: "relative mt-2 flex flex-col divide-y divide-border/60",
+    previewRow:
+      "group flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors outline-none hover:bg-surface focus-visible:ring-2 focus-visible:ring-ring/40",
+    previewRowMain: "flex min-w-0 flex-col gap-1",
+    previewRowCategory:
+      "text-2xs font-semibold uppercase tracking-[0.1em] text-muted-foreground",
+    previewRowName:
+      "truncate text-sm font-semibold text-foreground transition-colors group-hover:text-primary",
+    previewRowMeta:
+      "flex shrink-0 flex-col items-end gap-1.5 text-2xs tabular-nums text-muted-foreground",
+    previewRowRating:
+      "inline-flex items-center gap-1 font-semibold text-foreground",
+    previewSkeletonRow:
+      "flex items-center justify-between gap-3 px-2 py-3",
+    previewFallback:
+      "relative mt-3 flex flex-col items-start gap-2 rounded-xl border border-dashed border-border bg-surface/50 px-4 py-5",
+    previewFallbackTitle:
+      "text-sm font-semibold text-foreground",
+    previewFallbackText:
+      "text-xs leading-relaxed text-muted-foreground",
+    previewFooter:
+      "relative mt-2 flex items-center justify-between gap-3 border-t border-border/60 pt-3",
+    previewFooterText: "text-2xs font-medium text-muted-foreground",
+    previewFooterLink:
+      "inline-flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-primary/80",
+
+    /* Section header */
+    section: "flex flex-col gap-6 sm:gap-8",
+    sectionHead: "flex max-w-2xl flex-col gap-2.5",
+    sectionEyebrow:
+      "text-2xs font-semibold uppercase tracking-[0.14em] text-primary",
+    sectionTitle:
+      "font-display text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-3xl",
+    sectionSubtitle:
+      "text-base leading-relaxed text-pretty text-muted-foreground",
+
+    /* Workflow / pipeline */
+    stepGrid:
+      "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4",
+    stepCard:
+      "group relative flex flex-col gap-3 rounded-xl border border-border/80 bg-card p-5 shadow-xs transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-border hover:shadow-md",
+    stepTop: "flex items-center justify-between gap-3",
+    stepNumber:
+      "font-mono text-2xs font-semibold tracking-[0.12em] text-muted-foreground",
+    stepIcon:
+      "flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-inset ring-primary/15",
+    stepTitle:
+      "text-base font-semibold tracking-[-0.015em] text-foreground",
+    stepText: "text-sm leading-relaxed text-muted-foreground",
+    stepTag:
+      "mt-auto inline-flex w-fit items-center gap-1.5 rounded-md bg-surface px-2 py-1 text-2xs font-semibold uppercase tracking-[0.08em] text-muted-foreground ring-1 ring-inset ring-border/70",
+
+    /* Capabilities */
+    featureGrid: "grid grid-cols-1 gap-4 md:grid-cols-3",
+    featureCard:
+      "flex flex-col gap-3 rounded-xl border border-border/80 bg-card p-5 shadow-xs sm:p-6",
+    featureIcon:
+      "flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface text-primary ring-1 ring-inset ring-border/70",
+    featureTitle:
+      "text-base font-semibold tracking-[-0.015em] text-foreground",
+    featureText: "text-sm leading-relaxed text-muted-foreground",
+    featureList: "mt-1 flex flex-col gap-2",
+    featureListItem:
+      "flex items-start gap-2 text-sm leading-snug text-muted-foreground",
+    featureCheck: "mt-0.5 size-3.5 shrink-0 text-success",
+
+    /* Closing CTA */
+    cta: "relative overflow-hidden rounded-2xl border border-primary/20 bg-card px-5 py-8 shadow-sm sm:px-8 sm:py-10 lg:px-12",
+    ctaGlow:
+      "pointer-events-none absolute -left-24 -top-28 size-72 rounded-full bg-primary/10 blur-3xl",
+    ctaInner:
+      "relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center",
+    ctaCopy: "flex max-w-xl flex-col gap-2.5",
+    ctaTitle:
+      "font-display text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-3xl",
+    ctaText: "text-base leading-relaxed text-muted-foreground",
   },
 
   /* ---- Loading -------------------------------------------------------- */
